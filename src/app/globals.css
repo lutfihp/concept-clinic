@@ -1,26 +1,67 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ── Custom breakpoint variants ── */
+@custom-variant max-md (@media (max-width: 980px));
+@custom-variant max-sm (@media (max-width: 600px));
+
+/* ── Design tokens ── */
+@theme {
+  /* Colors */
+  --color-noir:           #2B2330;
+  --color-text-muted:     #8C8490;
+  --color-text-on-dark:   #F6EEF0;
+  --color-surface:        #FBF7F5;
+  --color-surface-alt:    #F4E9E7;
+  --color-surface-sage:   #EEF0E8;
+  --color-primary:        #A75D67;
+  --color-primary-hover:  #944E58;
+  --color-primary-soft:   #EBD7D7;
+  --color-primary-tint:   #F7ECEC;
+  --color-accent:         #7F8A6B;
+  --color-accent-soft:    #E6EADD;
+  --color-line:           #ECE0DE;
+  --color-line-strong:    #E0D2CF;
+  --color-star:           #C9A24B;
+
+  /* Typography */
+  --font-heading: "Outfit", sans-serif;
+  --font-body:    "DM Sans", sans-serif;
+
+  /* Border radius */
+  --radius-card: 16px;
+  --radius-sm:   10px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-sm-brand: 0 4px 20px rgba(43,35,48,.05);
+  --shadow-md-brand: 0 12px 40px rgba(43,35,48,.08);
+  --shadow-lg-brand: 0 24px 60px rgba(43,35,48,.10);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ── Fluid type scale (clamp — not supported in @theme) ── */
+@layer utilities {
+  .text-hero        { font-size: clamp(2.6rem, 5.6vw, 4.4rem); line-height: 1.1; letter-spacing: -0.025em; }
+  .text-h2          { font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1.1; letter-spacing: -0.01em; }
+  .text-h3          { font-size: 1.375rem; line-height: 1.2; }
+  .text-body-brand  { font-size: 1.0625rem; line-height: 1.65; }
+  .text-small-brand { font-size: 0.9375rem; line-height: 1.6; }
+  .text-label-brand { font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── Base styles ── */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ── Layout utilities ── */
+.section-py {
+  padding-top: clamp(64px, 9vw, 120px);
+  padding-bottom: clamp(64px, 9vw, 120px);
+}
+
+.container-brand {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 56px);
 }
