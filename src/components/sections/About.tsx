@@ -16,7 +16,9 @@ export function About() {
   const reduced = useReducedMotion()
 
   const slideIn = (dir: 'left' | 'right') =>
-    reduced ? {} : { hidden: { opacity: 0, x: dir === 'left' ? -40 : 40 }, visible: { opacity: 1, x: 0 } }
+    reduced
+      ? undefined
+      : { hidden: { opacity: 0, x: dir === 'left' ? -40 : 40 }, visible: { opacity: 1, x: 0 } }
 
   return (
     <section id="about" className="section-py bg-surface">
