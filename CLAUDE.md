@@ -76,6 +76,8 @@ public/images/                    # 7 placeholder images from picsum.photos
 out/                              # Static build output (gitignored)
   index.html                      # Landing page
   articles/*/index.html           # 3 article pages
+
+deployment.md                     # Step-by-step VPS deployment guide (nginx + certbot + FileZilla)
 ```
 
 ---
@@ -178,6 +180,14 @@ Serve with: `npx serve out` or `nginx` pointing `root` at the `out/` directory.
 
 ---
 
+## Git / Deployment Status
+
+- **GitHub repo:** https://github.com/lutfihp/concept-clinic (branch: `main`)
+- **Deployment guide:** `deployment.md` at project root — covers first-time nginx+certbot setup and recurring build→FileZilla→upload workflow
+- **VPS target:** `/var/www/concept-clinic` — fill in `YOUR_SUBDOMAIN`, `YOUR_VPS_IP`, `YOUR_SSH_USER` in `deployment.md` before first deploy
+
+---
+
 ## What Remains / Possible Next Work
 
 - [ ] **Replace placeholder images** — picsum.photos images are used throughout; swap with real clinic photography or purchased stock photos
@@ -187,8 +197,8 @@ Serve with: `npx serve out` or `nginx` pointing `root` at the `out/` directory.
 - [ ] **Testimonials language toggle** — `Testimonials.tsx` currently hardcodes `text.id`; wire to `lang` to show bilingual reviews
 - [ ] **Article back-link i18n** — "Kembali ke Artikel" in `ArticlePageClient.tsx` is hardcoded ID
 - [ ] **OG/meta images** — `layout.tsx` has minimal metadata; add `opengraph-image` for social sharing
-- [ ] **GitHub repo** — user mentioned creating a repo; push when ready
-- [ ] **Domain / nginx config** — deploy `out/` to VPS; ensure `trailingSlash: true` matches nginx `try_files` config
+- [x] **GitHub repo** — live at https://github.com/lutfihp/concept-clinic
+- [x] **Domain / nginx config** — `deployment.md` written; `trailingSlash: true` confirmed compatible with `try_files $uri $uri/ =404`
 
 ---
 
@@ -200,3 +210,5 @@ Serve with: `npx serve out` or `nginx` pointing `root` at the `out/` directory.
 - **Nav test regex**: `/EN|ID/i` matches "menu" (contains "en") — use exact `{ name: 'EN' }` in test queries.
 - **String keys with dots**: Jest's `toHaveProperty('nav.about')` traverses nested objects. Use `toContain(k)` on `Object.keys()` instead.
 - **Images**: `next/image` requires `unoptimized: true` in `next.config.ts` for static export.
+- **Favicon files**: live in `src/app/` — `favicon.ico` (multi-size), `icon.svg` (modern browsers), `apple-icon.png` (iOS). Next.js App Router picks these up automatically by filename; no `<link>` tags needed.
+- **Viewport themeColor**: exported as `const viewport: Viewport` (separate from `metadata`) in `layout.tsx` — Next.js 13+ requires this split.
