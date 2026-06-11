@@ -39,3 +39,21 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# handoffs (design working files)
+handoffs/
+
+# Next.js SWC compiler cache
+.swc/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+desktop.ini
+
+# Editor swap files
+*.swp
+*.swo
