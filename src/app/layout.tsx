@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Outfit, DM_Sans } from 'next/font/google'
 import { Providers } from '@/components/Providers'
 import './globals.css'
@@ -16,6 +16,10 @@ const dmSans = DM_Sans({
   variable: '--font-body',
   display: 'swap',
 })
+
+export const viewport: Viewport = {
+  themeColor: '#2B2330',
+}
 
 export const metadata: Metadata = {
   title: 'NOIRE — Klinik Kulit & Estetika',
